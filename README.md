@@ -1,6 +1,8 @@
 # agent-payments-research
 
-Research and proposals for agent payment safety across machine payment protocols.
+Research and proposals on evidence for agent payment disputes. This is not a payment integration and does not execute transactions or refunds.
+
+**Start here:** [Read the dispute-evidence draft](dispute-resolution/README.md), compare the [protocol mappings](dispute-resolution/protocol-mappings.md), or run the separate [AEP delivery-digest example](https://github.com/vassiliylakhonin/aep-delivery-digest-vector#verify). That offline example shows how a signed record can be valid even when the delivered file does not match the agreed digest. It does not test payment settlement or dispute resolution.
 
 ## Structure
 
@@ -8,7 +10,7 @@ Research and proposals for agent payment safety across machine payment protocols
 |---|---|
 | [dispute-resolution/](dispute-resolution/) | Evidence architecture for agent payment disputes (ext-disputes, ext-delivery) |
 | [active/](active/) | Research threads in progress, not yet ready for proposal |
-| [drafts/](drafts/) | Cross-protocol issue drafts |
+| [dispute-resolution/drafts/](dispute-resolution/drafts/) | Cross-protocol issue drafts |
 
 ## Active research
 
