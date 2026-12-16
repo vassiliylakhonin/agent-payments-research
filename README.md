@@ -47,6 +47,17 @@ A resolver walks the evidence mechanically: extract the named field from each em
 
 See [dispute-resolution/](dispute-resolution/) for the full spec (ACK as the reference implementation) and [protocol-mappings.md](dispute-resolution/protocol-mappings.md) for how the concept translates to MPP and x402.
 
+## Reproduce the offline Solana research fixture
+
+With Node.js 22, run from the repository root:
+
+```sh
+node dispute-resolution/vectors/solana-iussum/make.mjs
+git diff --exit-code -- dispute-resolution/vectors/solana-iussum/records.json
+```
+
+The generator uses only the checked-in inputs and regenerates the checked-in `records.json`. It needs no wallet, credentials or network. See the [fixture notes](dispute-resolution/vectors/solana-iussum/README.md) for the synthetic filing-time assumption and what the ten mapped records cover.
+
 ## Process
 
 1. Research the gap in `active/` with notes, questions, and protocol analysis
