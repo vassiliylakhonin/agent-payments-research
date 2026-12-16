@@ -2,7 +2,7 @@
 
 Source: [seekdaseek/iussum](https://github.com/seekdaseek/iussum) at commit `e476c89`. The inputs in `input/` are copies of `test/vectors/resolve.json` and `test/vectors/jcs.json` from that commit, plus `test/vectors/recorded/payment-5KsYz26T.json` (a real devnet `getTransaction` response, which three of the resolve cases use). iussum is a Solana implementation of a mandate, a seller receipt and a resolver; its network is Solana devnet.
 
-This folder takes iussum's resolver cases, builds the record that ext-disputes.md section 5.6 describes for each case that has an equivalent code, and writes the JCS string and SHA-256 of each record. It does not change any existing file in this repository and it is not a claim that iussum conforms to the draft.
+This folder takes iussum's resolver cases, builds the record that ext-disputes.md section 5.6 describes for each case that has an equivalent code, and writes the JCS string and SHA-256 of each record. The generator rewrites only the checked-in `records.json` and does not modify the input files. The fixture is not a claim that iussum conforms to the draft.
 
 ## What is and is not covered
 
@@ -28,7 +28,7 @@ A record for one case looks like this (case 1; keys are sorted by JCS, so the fi
 {"evidence":{"delta":[{"actual":"60000","authorized":"50000","currency":"4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU","field":"per_payment_max"}]},"iat":1800003700,"reason":"scope-exceeded","tier":1}
 ```
 
-How each value is read, with no value invented:
+How each value is obtained. The filing time is a fixed fixture assumption, not a source observation:
 
 - `iat` is the payment's `blockTime` from the case input plus 3600 seconds: a fixed filing time one hour after the payment. Section 4.2 defines `iat` as the time the dispute was filed, and section 6 Step 5 item 4 says the dispute's `iat` MUST follow the receipt's `iat`; the iussum cases carry no filing time, and the block time itself would not follow the receipt's time. The delay is a constant in `make.mjs` (`FILING_DELAY_S`), not a value from the cases.
 - `field` is a dot-path into the mandate (the JSON document that plays the grant's role; the ApproveChecked grant transaction carries a Memo with a summary line that ends in the mandate's id): `per_payment_max`, `allow.pay_to`, `allow.resource_prefix`, `expires_at`.

@@ -1,0 +1,24 @@
+name: Reproduce offline Solana fixture
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate checked-in records without network or wallet access
+        run: |
+          node dispute-resolution/vectors/solana-iussum/make.mjs
+          git diff --exit-code -- dispute-resolution/vectors/solana-iussum/records.json
